@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRM Comercial · Zeeway</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.10.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f4f4f2;color:#1a1a1a;min-height:100vh}
+.topnav{background:#fff;border-bottom:0.5px solid #e0e0dc;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:52px;position:sticky;top:0;z-index:50}
+.logo{font-size:15px;font-weight:600;color:#1a1a1a;letter-spacing:-.02em}
+.logo span{color:#1D9E75}
+.nav-right{display:flex;align-items:center;gap:10px}
+.btn-primary{background:#1a1a1a;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:5px}
+.btn-primary:hover{background:#333}
+.btn-secondary{background:#fff;border:0.5px solid #ccc;border-radius:8px;padding:7px 14px;font-size:13px;color:#1a1a1a;cursor:pointer}
+.btn-secondary:hover{background:#f4f4f2}
+.wrap{max-width:1280px;margin:0 auto;padding:1.5rem}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:1.5rem}
+.metric{background:#fff;border:0.5px solid #e0e0dc;border-radius:10px;padding:14px 16px}
+.metric .ml{font-size:11px;color:#888;margin-bottom:5px}
+.metric .mv{font-size:24px;font-weight:500;color:#1a1a1a}
+.metric .mv span{font-size:12px;font-weight:400;color:#888;margin-left:2px}
+.tabs{display:flex;gap:0;border-bottom:0.5px solid #e0e0dc;margin-bottom:1.25rem;background:#fff;border-radius:10px 10px 0 0;padding:0 1rem}
+.tab{padding:10px 18px;font-size:13px;font-weight:400;color:#888;border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-0.5px}
+.tab.active{color:#1a1a1a;border-bottom-color:#1a1a1a;font-weight:500}
+.pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:start}
+.col-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;padding:0 2px}
+.col-title{font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.05em}
+.col-count{font-size:11px;background:#e8e8e5;padding:2px 8px;border-radius:999px;color:#555}
+.col{background:#ebebeb;border-radius:12px;padding:10px;min-height:320px}
+.card{background:#fff;border:0.5px solid #e0e0dc;border-radius:8px;padding:10px 12px;margin-bottom:8px;cursor:pointer;transition:border-color .15s,transform .1s}
+.card:hover{border-color:#aaa;transform:translateY(-1px)}
+.card-company{font-size:13px;font-weight:600;color:#1a1a1a;margin-bottom:2px}
+.card-contact{font-size:11px;color:#888;margin-bottom:8px}
+.card-foot{display:flex;align-items:center;justify-content:space-between}
+.badge{font-size:10px;padding:2px 7px;border-radius:999px;font-weight:600}
+.badge-d1{background:#E6F1FB;color:#0C447C}
+.badge-d2{background:#EAF3DE;color:#27500A}
+.badge-d3{background:#FAEEDA;color:#633806}
+.badge-d5{background:#EEEDFE;color:#3C3489}
+.badge-d7{background:#FAECE7;color:#993C1D}
+.badge-bp{background:#FCEBEB;color:#791F1F}
+.badge-fu{background:#E1F5EE;color:#0F6E56}
+.card-val{font-size:11px;color:#888}
+.add-btn{width:100%;border:0.5px dashed #ccc;background:none;border-radius:8px;padding:8px;font-size:12px;color:#aaa;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;margin-top:4px}
+.add-btn:hover{background:#fff;color:#555}
+.cadencia{display:flex;flex-direction:column;gap:12px}
+.cad-day{background:#fff;border:0.5px solid #e0e0dc;border-radius:12px;overflow:hidden}
+.cad-day-header{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:0.5px solid #e0e0dc}
+.day-badge{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0}
+.cad-day-body{padding:14px 18px;display:flex;flex-wrap:wrap;gap:12px}
+.cad-action{flex:1;min-width:160px;background:#f4f4f2;border-radius:8px;padding:12px 14px}
+.cad-action .ca-label{font-size:11px;color:#888;margin-bottom:5px;font-weight:500}
+.cad-action .ca-text{font-size:12px;color:#333;line-height:1.6}
+.leads-table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;background:#fff;border-radius:10px;overflow:hidden}
+.leads-table th{text-align:left;padding:10px 12px;font-size:11px;font-weight:600;color:#888;border-bottom:0.5px solid #e0e0dc;background:#f9f9f7}
+.leads-table td{padding:10px 12px;border-bottom:0.5px solid #f0f0ec;color:#1a1a1a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.leads-table tr:hover td{background:#f4f4f2}
+.stage-pill{font-size:10px;padding:3px 9px;border-radius:999px;font-weight:600}
+.sp-prosp{background:#E6F1FB;color:#0C447C}
+.sp-follow{background:#E1F5EE;color:#0F6E56}
+.sp-conect{background:#EEEDFE;color:#3C3489}
+.sp-agend{background:#FAEEDA;color:#633806}
+.sp-fecha{background:#EAF3DE;color:#27500A}
+.action-row{display:flex;gap:8px;margin-top:1.25rem;flex-wrap:wrap}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:14px;border:0.5px solid #e0e0dc;padding:1.75rem;width:380px;max-width:95vw;box-shadow:0 8px 32px rgba(0,0,0,.12)}
+.modal h3{font-size:16px;font-weight:600;margin-bottom:1.25rem}
+.field{margin-bottom:14px}
+.field label{font-size:12px;color:#888;display:block;margin-bottom:5px;font-weight:500}
+.field input,.field select{width:100%;padding:9px 11px;border:0.5px solid #ccc;border-radius:8px;font-size:13px;background:#fff;color:#1a1a1a;outline:none}
+.field input:focus,.field select:focus{border-color:#1a1a1a}
+.modal-foot{display:flex;gap:8px;justify-content:flex-end;margin-top:1.5rem}
+.view{display:none}
+.view.active{display:block}
+.hint{font-size:11px;color:#aaa;margin-top:10px}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="logo">Zee<span>way</span> <span style="color:#ccc;font-weight:300">|</span> <span style="font-weight:400;color:#888">CRM Comercial</span></div>
+  <div class="nav-right">
+    <button class="btn-secondary" onclick="exportCSV()"><i class="ti ti-download"></i> Exportar CSV</button>
+    <button class="btn-primary" onclick="openModal()"><i class="ti ti-plus"></i> Novo lead</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="metrics" id="metrics">
+    <div class="metric"><div class="ml">Total leads</div><div class="mv" id="m-total">12</div></div>
+    <div class="metric"><div class="ml">Em cadência</div><div class="mv" id="m-cad">7</div></div>
+    <div class="metric"><div class="ml">Conectados</div><div class="mv" id="m-con">2</div></div>
+    <div class="metric"><div class="ml">Agendados</div><div class="mv" id="m-ag">2</div></div>
+    <div class="metric"><div class="ml">Fechados</div><div class="mv" id="m-fe">1</div></div>
+    <div class="metric"><div class="ml">Taxa conversão</div><div class="mv" id="m-tx">8<span>%</span></div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('pipeline',this)">Pipeline</button>
+    <button class="tab" onclick="switchTab('cadencia',this)">Cadência</button>
+    <button class="tab" onclick="switchTab('leads',this)">Todos os leads</button>
+  </div>
+
+  <!-- PIPELINE -->
+  <div class="view active" id="view-pipeline">
+    <div class="pipeline">
+      <div>
+        <div class="col-header"><span class="col-title">Prospectando</span><span class="col-count" id="cnt-0">4</span></div>
+        <div class="col" id="col-0">
+          <div class="card" onclick="moveCard(this,1)"><div class="card-company">Fintech Alpha</div><div class="card-contact">Lucas Mendes · CTO</div><div class="card-foot"><span class="badge badge-d1">Dia 1</span><span class="card-val">WhatsApp</span></div></div>
+          <div class="card" onclick="moveCard(this,1)"><div class="card-company">HealthTech BR</div><div class="card-contact">Ana Costa · Founder</div><div class="card-foot"><span class="badge badge-d2">Dia 2</span><span class="card-val">E-mail</span></div></div>
+          <div class="card" onclick="moveCard(this,1)"><div class="card-company">AgriLog</div><div class="card-contact">Pedro Souza · Dir. TI</div><div class="card-foot"><span class="badge badge-d3">Dia 3</span><span class="card-val">LinkedIn</span></div></div>
+          <div class="card" onclick="moveCard(this,1)"><div class="card-company">EduStart</div><div class="card-contact">Clara Lima · CEO</div><div class="card-foot"><span class="badge badge-d5">Dia 5</span><span class="card-val">Ligação</span></div></div>
+          <button class="add-btn" onclick="openModal()"><i class="ti ti-plus"></i> Add lead</button>
+        </div>
+      </div>
+      <div>
+        <div class="col-header"><span class="col-title">Follow-up</span><span class="col-count" id="cnt-1">3</span></div>
+        <div class="col" id="col-1">
+          <div class="card" onclick="moveCard(this,2)"><div class="card-company">LogiTech Sul</div><div class="card-contact">Marcos Brum · CTO</div><div class="card-foot"><span class="badge badge-d7">Dia 7</span><span class="card-val">E-mail</span></div></div>
+          <div class="card" onclick="moveCard(this,2)"><div class="card-company">RetailMax</div><div class="card-contact">Julia Ramos · Head Tech</div><div class="card-foot"><span class="badge badge-bp">Breakup</span><span class="card-val">WhatsApp</span></div></div>
+          <div class="card" onclick="moveCard(this,2)"><div class="card-company">MedSoft</div><div class="card-contact">Rafael Dias · Founder</div><div class="card-foot"><span class="badge badge-fu">Follow-up</span><span class="card-val">LinkedIn</span></div></div>
+          <button class="add-btn" onclick="openModal()"><i class="ti ti-plus"></i> Add lead</button>
+        </div>
+      </div>
+      <div>
+        <div class="col-header"><span class="col-title">Conectado</span><span class="col-count" id="cnt-2">2</span></div>
+        <div class="col" id="col-2">
+          <div class="card" onclick="moveCard(this,3)"><div class="card-company">Doutor Aqui</div><div class="card-contact">Fernanda Luz · CEO</div><div class="card-foot"><span class="badge badge-fu">OTS</span><span class="card-val">R$ 8k/mês</span></div></div>
+          <div class="card" onclick="moveCard(this,3)"><div class="card-company">InsurTech RJ</div><div class="card-contact">Bruno Rios · Dir. Produto</div><div class="card-foot"><span class="badge badge-d3">AI Edu</span><span class="card-val">R$ 5k/mês</span></div></div>
+          <button class="add-btn" onclick="openModal()"><i class="ti ti-plus"></i> Add lead</button>
+        </div>
+      </div>
+      <div>
+        <div class="col-header"><span class="col-title">Agendado</span><span class="col-count" id="cnt-3">2</span></div>
+        <div class="col" id="col-3">
+          <div class="card" onclick="moveCard(this,4)"><div class="card-company">FoodTech SP</div><div class="card-contact">Camila Neves · CTO</div><div class="card-foot"><span class="badge" style="background:#FAEEDA;color:#633806">25/06</span><span class="card-val">R$ 12k/mês</span></div></div>
+          <div class="card" onclick="moveCard(this,4)"><div class="card-company">PropTech MG</div><div class="card-contact">Diego Alves · CEO</div><div class="card-foot"><span class="badge" style="background:#FAEEDA;color:#633806">27/06</span><span class="card-val">R$ 9k/mês</span></div></div>
+          <button class="add-btn" onclick="openModal()"><i class="ti ti-plus"></i> Add lead</button>
+        </div>
+      </div>
+      <div>
+        <div class="col-header"><span class="col-title">Fechado ✓</span><span class="col-count" id="cnt-4">1</span></div>
+        <div class="col" id="col-4">
+          <div class="card" style="border-color:#5DCAA5"><div class="card-company">FinPay Tech</div><div class="card-contact">Thiago Melo · CTO</div><div class="card-foot"><span class="badge" style="background:#EAF3DE;color:#27500A"><i class="ti ti-check"></i> Fechado</span><span class="card-val">R$ 15k/mês</span></div></div>
+          <button class="add-btn" onclick="openModal()"><i class="ti ti-plus"></i> Add lead</button>
+        </div>
+      </div>
+    </div>
+    <p class="hint"><i class="ti ti-hand-click"></i> Clique em um card para avançar o lead para o próximo estágio</p>
+  </div>
+
+  <!-- CADÊNCIA -->
+  <div class="view" id="view-cadencia">
+    <div class="cadencia">
+      <div class="cad-day">
+        <div class="cad-day-header">
+          <div class="day-badge" style="background:#E6F1FB;color:#0C447C">D1</div>
+          <div><div style="font-size:14px;font-weight:600">Dia 1 — Primeiro contato</div><div style="font-size:12px;color:#888;margin-top:2px">Abertura com pergunta situacional — nunca pitch direto</div></div>
+        </div>
+        <div class="cad-day-body">
+          <div class="cad-action"><div class="ca-label"><i class="ti ti-brand-whatsapp"></i> WhatsApp</div><div class="ca-text">"Oi [nome], aqui é [seu nome] da Zeeway. Você costuma terceirizar squads de dev ou prefere manter tudo interno?"</div></div>
+          <div class="cad-action"><div class="ca-label"><i class="ti ti-mail"></i> E-mail</div><div class="ca-text">Assunto: Como a [empresa] está estruturando o time de tech?<br>Corpo: pergunta situacional + 2 linhas de valor Zeeway</div></div>
+          <div class="cad-action"><div class="ca-label"><i class="ti ti-brand-linkedin"></i> LinkedIn</div><div class="ca-text">Solicitação de conexão com mensagem curta: "Trabalho com outsourcing de tech — vi que vocês estão crescendo!"</div></div>
+        </div>
+      </div>
+      <div class="cad-day">
+        <div class="cad-day-header">
+          <div class="day-badge" style="background:#EAF3DE;color:#27500A">D2</div>
+          <div><div style="font-size:14px;font-weight:600">Dia 2 — Reforço de valor</div><div style="font-size:12px;color:#888;margin-top:2px">Caso de sucesso curto + prova social</div></div>
+        </div>
+        <div class="cad-day-body">
+          <div class="cad-action"><div class="ca-label"><i class="ti ti-mail"></i> E-mail</div><div class="ca-text">Encaminhar mini-case 1 página.<br>Foco: dor de velocidade de entrega ou custo de CLT vs PJ</div></div>
+          <div class="cad-action"><div class="ca-label"><i class="ti ti-brand-linkedin"></i> LinkedIn</div><div class="ca-text">"Ajudei uma fintech similar a reduzir o time-to-hire de devs em 60%. Posso te contar como em 3 min?"</div></div>
+        </div>
+      </div>
+      <div class="cad-day">
+        <div class="cad-day-header">
+          <div class="day-badge" style="background:#FAEEDA;color:#633806">D3</div>
+          <div><div style="font-size:14px;font-weight:600">Dia 3 — Pergunta de problema</div><div style="font-size:12px;color:#888;margin-top:2px">SPIN: implicação da dor — só escutar</div></div>
+        </div>
+        <div class="cad-day-body">
+          <div class="cad-action"><div class="ca-label"><i class="ti ti-phone"></i> Ligação</div><div class="ca-text">"Quando um projeto atrasa por falta de dev disponível, qual o impacto no seu roadmap?" — Sem pitch, só escutar e anotar.</div></div>
+          <div class="cad-action"><div class="ca-label"><i class="ti ti-brand-whatsapp"></i> WhatsApp</div><div class="ca-text">"[nome], viu meu e-mail? Tenho 3 min pra contar algo que pode fazer sentido pra vocês."</div></div>
+        </div>
+      </div>
+      <div class="cad-day">
+        <div class="cad-day-header">
+          <div class="day-badge" style="background:#EEEDFE;color:#3C3489">D5</div>
+          <div><div style="font-size:14px;font-weight:600">Dia 5 — CTA de reunião</div><div style="font-size:12px;color:#888;margin-top:2px">Proposta de valor + pedido direto de agenda</div></div>
+        </div>
+        <div class="cad-day-body">
+          <div class="cad-action"><div class="ca-label"><i class="ti ti-mail"></i> E-mail</div><div class="ca-text">Assunto: 15 min essa semana?<br>"Tenho uma ideia específica para [empresa]. Vale quarta ou quinta?"</div></div>
+          <div class="cad-action"><div class="ca-label"><i class="ti ti-brand-linkedin"></i> LinkedIn</div><div class="ca-text">Comentar no post recente do lead + mensagem direta com link Calendly</div></div>
+        </div>
+      </div>
+      <div class="cad-day">
+        <div class="cad-day-header">
+          <div class="day-badge" style="background:#FAECE7;color:#993C1D">D7</div>
+          <div><div style="font-size:14px;font-weight:600">Dia 7 — Última tentativa ativa</div><div style="font-size:12px;color:#888;margin-top:2px">Tom de urgência leve, sem pressão</div></div>
+        </div>
+        <div class="cad-day-body">
+          <div class="cad-action"><div class="ca-label"><i class="ti ti-phone"></i> Ligação + voicemail</div><div class="ca-text">"Tentei algumas vezes, não quero ser chato. Se fizer sentido conversar, pode me ligar a qualquer hora."</div></div>
+          <div class="cad-action"><div class="ca-label"><i class="ti ti-brand-whatsapp"></i> WhatsApp — áudio</div><div class="ca-text">Áudio curto de 30s. Pessoal, direto, sem script. Chamar pelo nome. Tom de amigo, não de vendedor.</div></div>
+        </div>
+      </div>
+      <div class="cad-day" style="border-color:#F09595">
+        <div class="cad-day-header" style="border-bottom-color:#F09595">
+          <div class="day-badge" style="background:#FCEBEB;color:#791F1F">BP</div>
+          <div><div style="font-size:14px;font-weight:600">Breakup — Encerramento da cadência</div><div style="font-size:12px;color:#888;margin-top:2px">Deixa a porta aberta · reagendamento em 90 dias</div></div>
+        </div>
+        <div class="cad-day-body">
+          <div class="cad-action"><div class="ca-label"><i class="ti ti-mail"></i> E-mail breakup</div><div class="ca-text">Assunto: Encerrando por aqui<br>"Não quero tomar mais seu tempo. Se o cenário mudar, estarei aqui. Boa sorte com o roadmap!"</div></div>
+          <div class="cad-action"><div class="ca-label"><i class="ti ti-refresh"></i> Reentrada (90 dias)</div><div class="ca-text">Marcar recontato em 90 dias. Atualizar contexto com novidade da empresa: funding, expansão, produto novo.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEADS TABLE -->
+  <div class="view" id="view-leads">
+    <table class="leads-table">
+      <colgroup><col style="width:16%"><col style="width:15%"><col style="width:10%"><col style="width:10%"><col style="width:13%"><col style="width:10%"><col style="width:10%"><col style="width:8%"><col style="width:8%"></colgroup>
+      <thead><tr><th>Empresa</th><th>Contato</th><th>Canal</th><th>Serviço</th><th>Estágio</th><th>Cadência</th><th>Valor/mês</th><th>Próx. ação</th><th></th></tr></thead>
+      <tbody id="leads-body">
+        <tr><td>Fintech Alpha</td><td>Lucas Mendes · CTO</td><td>WhatsApp</td><td>OTS</td><td><span class="stage-pill sp-prosp">Prospectando</span></td><td><span class="badge badge-d1">Dia 1</span></td><td>—</td><td>Hoje</td><td><button class="btn-secondary" style="padding:3px 8px;font-size:11px" onclick="this.closest('tr').remove();updateCounts()">Remover</button></td></tr>
+        <tr><td>HealthTech BR</td><td>Ana Costa · Founder</td><td>E-mail</td><td>AI Edu</td><td><span class="stage-pill sp-prosp">Prospectando</span></td><td><span class="badge badge-d2">Dia 2</span></td><td>—</td><td>Amanhã</td><td><button class="btn-secondary" style="padding:3px 8px;font-size:11px" onclick="this.closest('tr').remove();updateCounts()">Remover</button></td></tr>
+        <tr><td>AgriLog</td><td>Pedro Souza · Dir. TI</td><td>LinkedIn</td><td>DEV</td><td><span class="stage-pill sp-prosp">Prospectando</span></td><td><span class="badge badge-d3">Dia 3</span></td><td>—</td><td>23/06</td><td><button class="btn-secondary" style="padding:3px 8px;font-size:11px" onclick="this.closest('tr').remove();updateCounts()">Remover</button></td></tr>
+        <tr><td>EduStart</td><td>Clara Lima · CEO</td><td>Ligação</td><td>AI Edu</td><td><span class="stage-pill sp-prosp">Prospectando</span></td><td><span class="badge badge-d5">Dia 5</span></td><td>—</td><td>24/06</td><td><button class="btn-secondary" style="padding:3px 8px;font-size:11px" onclick="this.closest('tr').remove();updateCounts()">Remover</button></td></tr>
+        <tr><td>LogiTech Sul</td><td>Marcos Brum · CTO</td><td>E-mail</td><td>OTS</td><td><span class="stage-pill sp-follow">Follow-up</span></td><td><span class="badge badge-d7">Dia 7</span></td><td>—</td><td>Hoje</td><td><button class="btn-secondary" style="padding:3px 8px;font-size:11px" onclick="this.closest('tr').remove();updateCounts()">Remover</button></td></tr>
+        <tr><td>RetailMax</td><td>Julia Ramos · Head Tech</td><td>WhatsApp</td><td>DEV</td><td><span class="stage-pill sp-follow">Follow-up</span></td><td><span class="badge badge-bp">Breakup</span></td><td>—</td><td>Hoje</td><td><button class="btn-secondary" style="padding:3px 8px;font-size:11px" onclick="this.closest('tr').remove();updateCounts()">Remover</button></td></tr>
+        <tr><td>MedSoft</td><td>Rafael Dias · Founder</td><td>LinkedIn</td><td>OTS</td><td><span class="stage-pill sp-follow">Follow-up</span></td><td><span class="badge badge-fu">Follow-up</span></td><td>—</td><td>Amanhã</td><td><button class="btn-secondary" style="padding:3px 8px;font-size:11px" onclick="this.closest('tr').remove();updateCounts()">Remover</button></td></tr>
+        <tr><td>Doutor Aqui</td><td>Fernanda Luz · CEO</td><td>WhatsApp</td><td>OTS</td><td><span class="stage-pill sp-conect">Conectado</span></td><td>—</td><td>R$ 8k</td><td>25/06</td><td><button class="btn-secondary" style="padding:3px 8px;font-size:11px" onclick="this.closest('tr').remove();updateCounts()">Remover</button></td></tr>
+        <tr><td>InsurTech RJ</td><td>Bruno Rios · Dir. Produto</td><td>E-mail</td><td>AI Edu</td><td><span class="stage-pill sp-conect">Conectado</span></td><td>—</td><td>R$ 5k</td><td>26/06</td><td><button class="btn-secondary" style="padding:3px 8px;font-size:11px" onclick="this.closest('tr').remove();updateCounts()">Remover</button></td></tr>
+        <tr><td>FoodTech SP</td><td>Camila Neves · CTO</td><td>Ligação</td><td>DEV</td><td><span class="stage-pill sp-agend">Agendado</span></td><td>—</td><td>R$ 12k</td><td>25/06</td><td><button class="btn-secondary" style="padding:3px 8px;font-size:11px" onclick="this.closest('tr').remove();updateCounts()">Remover</button></td></tr>
+        <tr><td>PropTech MG</td><td>Diego Alves · CEO</td><td>LinkedIn</td><td>OTS</td><td><span class="stage-pill sp-agend">Agendado</span></td><td>—</td><td>R$ 9k</td><td>27/06</td><td><button class="btn-secondary" style="padding:3px 8px;font-size:11px" onclick="this.closest('tr').remove();updateCounts()">Remover</button></td></tr>
+        <tr><td>FinPay Tech</td><td>Thiago Melo · CTO</td><td>WhatsApp</td><td>OTS</td><td><span class="stage-pill sp-fecha">Fechado</span></td><td>—</td><td>R$ 15k</td><td>—</td><td><button class="btn-secondary" style="padding:3px 8px;font-size:11px" onclick="this.closest('tr').remove();updateCounts()">Remover</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <h3>Novo lead</h3>
+    <div class="field"><label>Empresa</label><input type="text" placeholder="Ex: Fintech Alpha" id="f-empresa"></div>
+    <div class="field"><label>Contato (nome · cargo)</label><input type="text" placeholder="Lucas Mendes · CTO" id="f-contato"></div>
+    <div class="field"><label>Canal principal</label><select id="f-canal"><option>WhatsApp</option><option>E-mail</option><option>LinkedIn</option><option>Ligação</option></select></div>
+    <div class="field"><label>Serviço Zeeway</label><select id="f-servico"><option>OTS</option><option>DEV</option><option>AI Edu</option></select></div>
+    <div class="field"><label>Estágio inicial</label><select id="f-estagio"><option value="0">Prospectando</option><option value="1">Follow-up</option><option value="2">Conectado</option><option value="3">Agendado</option></select></div>
+    <div class="field"><label>Valor estimado/mês (R$)</label><input type="text" placeholder="Ex: 8.000" id="f-valor"></div>
+    <div class="modal-foot">
+      <button class="btn-secondary" onclick="closeModal()">Cancelar</button>
+      <button class="btn-primary" onclick="addLead()">Adicionar lead</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const stageNames=['Prospectando','Follow-up','Conectado','Agendado','Fechado'];
+const stagePills=['sp-prosp','sp-follow','sp-conect','sp-agend','sp-fecha'];
+
+function switchTab(name,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  ['pipeline','cadencia','leads'].forEach(v=>{
+    const el=document.getElementById('view-'+v);
+    el.classList.toggle('active',v===name);
+  });
+}
+
+function moveCard(card,toCol){
+  if(toCol>4)return;
+  const col=document.getElementById('col-'+toCol);
+  col.insertBefore(card,col.querySelector('.add-btn'));
+  card.onclick=function(){moveCard(card,toCol+1)};
+  updateCounts();
+}
+
+function updateCounts(){
+  let total=0;
+  for(let i=0;i<5;i++){
+    const c=document.getElementById('col-'+i).querySelectorAll('.card').length;
+    document.getElementById('cnt-'+i).textContent=c;
+    total+=c;
+  }
+  document.getElementById('m-total').textContent=total;
+  const cad=parseInt(document.getElementById('cnt-0').textContent)+parseInt(document.getElementById('cnt-1').textContent);
+  document.getElementById('m-cad').textContent=cad;
+  document.getElementById('m-con').textContent=document.getElementById('cnt-2').textContent;
+  document.getElementById('m-ag').textContent=document.getElementById('cnt-3').textContent;
+  const fe=parseInt(document.getElementById('cnt-4').textContent);
+  document.getElementById('m-fe').textContent=fe;
+  const tx=total>0?Math.round(fe/total*100):0;
+  document.getElementById('m-tx').innerHTML=tx+'<span>%</span>';
+}
+
+function openModal(){document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target===document.getElementById('modal'))closeModal()});
+
+function addLead(){
+  const emp=document.getElementById('f-empresa').value.trim();
+  if(!emp){alert('Informe o nome da empresa');return}
+  const cont=document.getElementById('f-contato').value.trim()||'—';
+  const canal=document.getElementById('f-canal').value;
+  const serv=document.getElementById('f-servico').value;
+  const col=parseInt(document.getElementById('f-estagio').value);
+  const val=document.getElementById('f-valor').value.trim();
+  const card=document.createElement('div');
+  card.className='card';
+  card.innerHTML=`<div class="card-company">${emp}</div><div class="card-contact">${cont}</div><div class="card-foot"><span class="badge badge-d1">Dia 1</span><span class="card-val">${canal}</span></div>`;
+  card.onclick=function(){moveCard(card,col+1)};
+  const target=document.getElementById('col-'+col);
+  target.insertBefore(card,target.querySelector('.add-btn'));
+  const row=document.createElement('tr');
+  row.innerHTML=`<td>${emp}</td><td>${cont}</td><td>${canal}</td><td>${serv}</td><td><span class="stage-pill ${stagePills[col]}">${stageNames[col]}</span></td><td><span class="badge badge-d1">Dia 1</span></td><td>${val?'R$ '+val:'—'}</td><td>Hoje</td><td><button class="btn-secondary" style="padding:3px 8px;font-size:11px" onclick="this.closest('tr').remove();updateCounts()">Remover</button></td>`;
+  document.getElementById('leads-body').appendChild(row);
+  ['f-empresa','f-contato','f-valor'].forEach(id=>document.getElementById(id).value='');
+  updateCounts();
+  closeModal();
+}
+
+function exportCSV(){
+  const rows=[['Empresa','Contato','Canal','Serviço','Estágio','Cadência','Valor/mês','Próx. ação']];
+  document.querySelectorAll('#leads-body tr').forEach(tr=>{
+    const tds=[...tr.querySelectorAll('td')].slice(0,8).map(td=>td.textContent.trim());
+    rows.push(tds);
+  });
+  const csv=rows.map(r=>r.map(c=>'"'+c+'"').join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download='crm-zeeway-'+new Date().toISOString().slice(0,10)+'.csv';
+  a.click();
+}
+</script>
+</body>
+</html>
